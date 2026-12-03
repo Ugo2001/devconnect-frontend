@@ -1,0 +1,23 @@
+name: Portfolio branch checks
+
+on:
+  push:
+    branches: [deployment/portfolio-demo-prep]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build production assets
+        run: npm run build
+      - name: Run ESLint
+        run: npm run lint
