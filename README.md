@@ -1,16 +1,65 @@
-# React + Vite
+# DevConnect — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React single-page application for the DevConnect developer-community platform. The Django API is maintained in the companion repository: [devconnect-backend](https://github.com/Ugo2001/devconnect-backend).
 
-Currently, two official plugins are available:
+## Technology
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19
+- Vite 7
+- React Router
+- Zustand
+- TanStack Query
+- Tailwind CSS
 
-## React Compiler
+## Local setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Install dependencies:
 
-## Expanding the ESLint configuration
+```bash
+npm install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Copy `.env.example` to `.env` and set `VITE_API_URL` to the Django API base URL, including the `/api` suffix:
+
+```env
+VITE_API_URL=http://localhost:8000/api
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+## Portfolio deployment on Render
+
+Create a Static Site from this repository.
+
+| Setting | Value |
+|---|---|
+| Build command | `npm install && npm run build` |
+| Publish directory | `dist` |
+| Environment variable | `VITE_API_URL=https://YOUR-BACKEND-HOST/api` |
+
+Add a rewrite in the static site's Redirects/Rewrites settings: source `/*`, destination `/index.html`, action `Rewrite` (HTTP status 200). This lets client-side routes load on direct navigation and refresh.
+
+After the frontend URL is assigned, add that exact origin to the backend's `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS`, and `CSRF_TRUSTED_ORIGINS` variables.
+
+## Demo access
+
+The main application routes require registration or login. A public portfolio demonstration therefore needs a clearly signposted registration route or a dedicated demo account with a planned credential-reset process. Do not publish a shared account until its credentials and reset process have been deliberately configured.
+
+The frontend stores JWT tokens in browser local storage. Use synthetic data and do not enter sensitive personal information.
+
+## Scripts
+
+- `npm run dev` — local development server
+- `npm run build` — production build
+- `npm run lint` — ESLint
+- `npm run preview` — preview the production build locally
